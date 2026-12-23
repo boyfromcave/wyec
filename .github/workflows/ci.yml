@@ -3,7 +3,7 @@ name: ci
 on:
   push:
     branches: [upgrade/vault]
-    paths-ignore: &text ['**/*.md']
+    paths-ignore: &text ['**/*.md', 'contrib/semgrep/findings/**']
   pull_request:
     paths-ignore: *text
 
