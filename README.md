@@ -22,7 +22,7 @@ contracts.
 ## Security CI
 
 Slither, Aderyn, Semgrep (with bridge-specific rules), CodeQL, zizmor, gitleaks, OSV-Scanner and npm
-audit run on every PR and nightly: see `SECURITY-CI.md` for each check's gate and how to accept a finding.
+audit run on every PR and weekly: see `SECURITY-CI.md` for each check's gate and how to accept a finding.
 
 ## Build and test
 

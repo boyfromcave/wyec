@@ -8,7 +8,7 @@ name: secops
 #                  contrib/slither/accepted.json (contrib/slither/gate.py). SARIF to code scanning.
 #   aderyn         second Solidity analyzer, report only (step summary and artifact).
 #   zizmor         every workflow and dependabot.yml under .github; fails on any finding. SARIF to code scanning.
-#   gitleaks       PR: the PR's commits, fails on a leak. Push, nightly, dispatch: full history.
+#   gitleaks       PR: the PR's commits, fails on a leak. Weekly, dispatch: full history.
 #   osv-scanner    every lockfile (package-lock.json, the hash-locked requirements files); fails on a
 #                  known vulnerability not ignored, with a reason and an expiry, in osv-scanner.toml.
 #   npm-audit      production npm dependencies (package-lock.json), fails at high or above.
@@ -16,11 +16,11 @@ name: secops
 # Nothing here opens PRs or issues. Results go to the step summary, the run's artifacts and GitHub code
 # scanning (categories slither, zizmor, gitleaks, osv-scanner).
 on:
-  push:
-    branches: [upgrade/vault]
+  # Compute (2026-12-23): every pull request, and once a week for newly published advisories (the days are
+  # spread over the repositories). No push run: the pull request was scanned.
   pull_request:
   schedule:
-    - cron: '43 3 * * *'
+    - cron: '43 3 * * 1'
   workflow_dispatch:
 
 permissions: {}
