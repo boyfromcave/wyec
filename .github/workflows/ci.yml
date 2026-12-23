@@ -2,8 +2,10 @@ name: ci
 
 on:
   push:
-    branches: [main, upgrade/vault, "claude/**"]
+    branches: [upgrade/vault]
+    paths-ignore: &text ['**/*.md']
   pull_request:
+    paths-ignore: *text
 
 permissions:
   contents: read
